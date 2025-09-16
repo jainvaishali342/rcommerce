@@ -1,0 +1,3 @@
+This folder is for storing assets like images, fonts, and other media files.
+
+For this demo, we're using placeholder images from external sources.

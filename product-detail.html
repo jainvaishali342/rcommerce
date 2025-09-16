@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - RCommerce</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>RCommerce</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon">
+                <a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><span id="product-category">Category</span></li>
+                <li><span id="product-name">Product Name</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-detail-container">
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="main-product-image" src="https://placehold.co/500x500/09c/white?text=Product+Image" alt="Product Image">
+                    </div>
+                    <div class="thumbnail-images">
+                        <img class="thumbnail" src="https://placehold.co/100x100/09c/white?text=Thumb+1" alt="Thumbnail 1" onclick="changeImage(this.src)">
+                        <img class="thumbnail" src="https://placehold.co/100x100/09c/white?text=Thumb+2" alt="Thumbnail 2" onclick="changeImage(this.src)">
+                        <img class="thumbnail" src="https://placehold.co/100x100/09c/white?text=Thumb+3" alt="Thumbnail 3" onclick="changeImage(this.src)">
+                        <img class="thumbnail" src="https://placehold.co/100x100/09c/white?text=Thumb+4" alt="Thumbnail 4" onclick="changeImage(this.src)">
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h1 id="detail-product-name">Product Name</h1>
+                    <div class="product-rating">
+                        <span class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </span>
+                        <span class="rating-count">(24 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price" id="detail-product-price">$99.99</span>
+                        <span class="original-price">$129.99</span>
+                        <span class="discount">23% OFF</span>
+                    </div>
+                    <div class="product-description">
+                        <p id="detail-product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                    <div class="product-variants">
+                        <div class="variant-group">
+                            <h3>Color:</h3>
+                            <div class="variant-options">
+                                <button class="color-option active" style="background-color: #000;"></button>
+                                <button class="color-option" style="background-color: #3498db;"></button>
+                                <button class="color-option" style="background-color: #e74c3c;"></button>
+                                <button class="color-option" style="background-color: #2ecc71;"></button>
+                            </div>
+                        </div>
+                        <div class="variant-group">
+                            <h3>Size:</h3>
+                            <div class="variant-options">
+                                <button class="size-option">S</button>
+                                <button class="size-option active">M</button>
+                                <button class="size-option">L</button>
+                                <button class="size-option">XL</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-quantity">
+                        <h3>Quantity:</h3>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn minus" onclick="decrementQuantity()">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button class="quantity-btn plus" onclick="incrementQuantity()">+</button>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn add-to-cart-btn" onclick="addToCart()"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                        <button class="btn buy-now-btn">Buy Now</button>
+                        <button class="btn wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="product-meta">
+                        <p><strong>SKU:</strong> <span id="product-sku">PRD12345</span></p>
+                        <p><strong>Category:</strong> <span id="detail-product-category">Category</span></p>
+                        <p><strong>Tags:</strong> <span id="product-tags">tag1, tag2, tag3</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details Tabs -->
+            <div class="product-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="description">Description</button>
+                    <button class="tab-btn" data-tab="specifications">Specifications</button>
+                    <button class="tab-btn" data-tab="reviews">Reviews</button>
+                </div>
+                <div class="tabs-content">
+                    <div class="tab-panel active" id="description">
+                        <h3>Product Description</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+                        <ul>
+                            <li>Feature 1: Lorem ipsum dolor sit amet</li>
+                            <li>Feature 2: Consectetur adipiscing elit</li>
+                            <li>Feature 3: Sed do eiusmod tempor incididunt</li>
+                            <li>Feature 4: Ut labore et dolore magna aliqua</li>
+                        </ul>
+                    </div>
+                    <div class="tab-panel" id="specifications">
+                        <h3>Product Specifications</h3>
+                        <table class="specs-table">
+                            <tr>
+                                <th>Dimension</th>
+                                <td>10 x 20 x 5 cm</td>
+                            </tr>
+                            <tr>
+                                <th>Weight</th>
+                                <td>500g</td>
+                            </tr>
+                            <tr>
+                                <th>Material</th>
+                                <td>Premium Quality</td>
+                            </tr>
+                            <tr>
+                                <th>Color Options</th>
+                                <td>Black, Blue, Red, Green</td>
+                            </tr>
+                            <tr>
+                                <th>Warranty</th>
+                                <td>1 Year</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="tab-panel" id="reviews">
+                        <h3>Customer Reviews</h3>
+                        <div class="review-summary">
+                            <div class="average-rating">
+                                <h4>4.5</h4>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <p>Based on 24 reviews</p>
+                            </div>
+                            <div class="rating-bars">
+                                <div class="rating-bar">
+                                    <span>5 Star</span>
+                                    <div class="bar-container">
+                                        <div class="bar" style="width: 70%;"></div>
+                                    </div>
+                                    <span>70%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>4 Star</span>
+                                    <div class="bar-container">
+                                        <div class="bar" style="width: 20%;"></div>
+                                    </div>
+                                    <span>20%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>3 Star</span>
+                                    <div class="bar-container">
+                                        <div class="bar" style="width: 5%;"></div>
+                                    </div>
+                                    <span>5%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>2 Star</span>
+                                    <div class="bar-container">
+                                        <div class="bar" style="width: 3%;"></div>
+                                    </div>
+                                    <span>3%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>1 Star</span>
+                                    <div class="bar-container">
+                                        <div class="bar" style="width: 2%;"></div>
+                                    </div>
+                                    <span>2%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-list">
+                            <div class="review">
+                                <div class="review-header">
+                                    <div class="reviewer">
+                                        <img src="https://placehold.co/50x50/999/white?text=User" alt="User">
+                                        <div>
+                                            <h4>John Doe</h4>
+                                            <p>Posted on June 15, 2023</p>
+                                        </div>
+                                    </div>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <div class="review-content">
+                                    <p>Great product! Exactly as described and arrived quickly. The quality is excellent and I would definitely recommend it to others.</p>
+                                </div>
+                            </div>
+                            <div class="review">
+                                <div class="review-header">
+                                    <div class="reviewer">
+                                        <img src="https://placehold.co/50x50/999/white?text=User" alt="User">
+                                        <div>
+                                            <h4>Jane Smith</h4>
+                                            <p>Posted on June 10, 2023</p>
+                                        </div>
+                                    </div>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </div>
+                                <div class="review-content">
+                                    <p>Good product overall. The quality is nice but it was slightly smaller than I expected. Still happy with my purchase though.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="write-review">
+                            <h3>Write a Review</h3>
+                            <form class="review-form">
+                                <div class="form-group">
+                                    <label>Your Rating:</label>
+                                    <div class="rating-select">
+                                        <i class="far fa-star" data-rating="1"></i>
+                                        <i class="far fa-star" data-rating="2"></i>
+                                        <i class="far fa-star" data-rating="3"></i>
+                                        <i class="far fa-star" data-rating="4"></i>
+                                        <i class="far fa-star" data-rating="5"></i>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="review-title">Review Title:</label>
+                                    <input type="text" id="review-title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="review-content">Your Review:</label>
+                                    <textarea id="review-content" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn">Submit Review</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="related-products">
+                <h2 class="section-title">Related Products</h2>
+                <div class="product-grid" id="related-products-grid">
+                    <!-- Related products will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>About RCommerce</h3>
+                    <p>Your one-stop shop for all your needs. We provide high-quality products at affordable prices.</p>
+                </div>
+                <div class="footer-section links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Commerce St, City, Country</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    <p><i class="fas fa-envelope"></i> info@rcommerce.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 RCommerce. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="./js/products.js"></script>
+    <script src="./js/product-detail.js"></script>
+</body>
+</html>

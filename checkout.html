@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - RCommerce</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>RCommerce</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon">
+                <a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="cart.html">Shopping Cart</a></li>
+                <li><span>Checkout</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <h1 class="page-title">Checkout</h1>
+            
+            <div class="checkout-container">
+                <div class="checkout-form-container">
+                    <form id="checkout-form">
+                        <div class="form-section">
+                            <h2>Billing Details</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first-name">First Name *</label>
+                                    <input type="text" id="first-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="last-name">Last Name *</label>
+                                    <input type="text" id="last-name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="company">Company Name (Optional)</label>
+                                <input type="text" id="company">
+                            </div>
+                            <div class="form-group">
+                                <label for="country">Country / Region *</label>
+                                <select id="country" required>
+                                    <option value="">Select a country</option>
+                                    <option value="US">United States</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="FR">France</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="street-address">Street Address *</label>
+                                <input type="text" id="street-address" placeholder="House number and street name" required>
+                                <input type="text" id="street-address-2" placeholder="Apartment, suite, unit, etc. (optional)">
+                            </div>
+                            <div class="form-group">
+                                <label for="city">Town / City *</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State / Province *</label>
+                                <select id="state" required>
+                                    <option value="">Select a state</option>
+                                    <option value="AL">Alabama</option>
+                                    <option value="AK">Alaska</option>
+                                    <option value="AZ">Arizona</option>
+                                    <option value="CA">California</option>
+                                    <option value="CO">Colorado</option>
+                                    <option value="NY">New York</option>
+                                    <option value="TX">Texas</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="postcode">Postcode / ZIP *</label>
+                                <input type="text" id="postcode" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="form-group checkbox">
+                                <input type="checkbox" id="create-account">
+                                <label for="create-account">Create an account?</label>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="form-group checkbox">
+                                <input type="checkbox" id="ship-different-address">
+                                <label for="ship-different-address">Ship to a different address?</label>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="form-group">
+                                <label for="order-notes">Order Notes (Optional)</label>
+                                <textarea id="order-notes" placeholder="Notes about your order, e.g. special notes for delivery"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="order-summary">
+                    <h2>Your Order</h2>
+                    <div class="order-review">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="checkout-items">
+                                <!-- Order items will be dynamically added here -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="subtotal">
+                                    <th>Subtotal</th>
+                                    <td id="checkout-subtotal">$0.00</td>
+                                </tr>
+                                <tr class="shipping">
+                                    <th>Shipping</th>
+                                    <td id="checkout-shipping">$0.00</td>
+                                </tr>
+                                <tr class="discount">
+                                    <th>Discount</th>
+                                    <td id="checkout-discount">$0.00</td>
+                                </tr>
+                                <tr class="total">
+                                    <th>Total</th>
+                                    <td id="checkout-total">$0.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="payment-methods">
+                        <h3>Payment Method</h3>
+                        <div class="payment-method">
+                            <input type="radio" id="payment-credit-card" name="payment-method" checked>
+                            <label for="payment-credit-card">Credit Card</label>
+                            <div class="payment-box credit-card-box">
+                                <div class="form-group">
+                                    <label for="card-number">Card Number *</label>
+                                    <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="expiry-date">Expiry Date *</label>
+                                        <input type="text" id="expiry-date" placeholder="MM/YY" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cvv">CVV *</label>
+                                        <input type="text" id="cvv" placeholder="123" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="name-on-card">Name on Card *</label>
+                                    <input type="text" id="name-on-card" required>
+                                </div>
+                                <div class="card-icons">
+                                    <i class="fab fa-cc-visa"></i>
+                                    <i class="fab fa-cc-mastercard"></i>
+                                    <i class="fab fa-cc-amex"></i>
+                                    <i class="fab fa-cc-discover"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" id="payment-paypal" name="payment-method">
+                            <label for="payment-paypal">PayPal</label>
+                            <div class="payment-box paypal-box">
+                                <p>You will be redirected to PayPal to complete your purchase securely.</p>
+                                <div class="paypal-icon">
+                                    <i class="fab fa-paypal"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terms-conditions">
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">I have read and agree to the website <a href="#">terms and conditions</a> *</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn place-order-btn" id="place-order">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>About RCommerce</h3>
+                    <p>Your one-stop shop for all your needs. We provide high-quality products at affordable prices.</p>
+                </div>
+                <div class="footer-section links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Commerce St, City, Country</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    <p><i class="fas fa-envelope"></i> info@rcommerce.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 RCommerce. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal" id="order-confirmation-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="order-success">
+                <i class="fas fa-check-circle"></i>
+                <h2>Order Placed Successfully!</h2>
+                <p>Your order has been placed successfully. You will receive an email confirmation shortly.</p>
+                <div class="order-details">
+                    <p><strong>Order Number:</strong> <span id="order-number">ORD-12345</span></p>
+                    <p><strong>Order Date:</strong> <span id="order-date"></span></p>
+                </div>
+                <a href="index.html" class="btn">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Item Template (hidden) -->
+    <template id="checkout-item-template">
+        <tr class="checkout-item">
+            <td>
+                <span class="checkout-product-name"></span>
+                <span class="checkout-product-variant"></span>
+                <span class="checkout-product-quantity"></span>
+            </td>
+            <td class="checkout-product-subtotal"></td>
+        </tr>
+    </template>
+
+    <!-- Scripts -->
+    <script src="./js/products.js"></script>
+    <script src="./js/checkout.js"></script>
+</body>
+</html>

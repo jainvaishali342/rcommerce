@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - RCommerce</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>RCommerce</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon">
+                <a href="cart.html" class="active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><span>Shopping Cart</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <h1 class="page-title">Shopping Cart</h1>
+            
+            <div class="cart-container" id="cart-container">
+                <!-- Empty cart message (will be hidden when items are added) -->
+                <div class="empty-cart" id="empty-cart">
+                    <i class="fas fa-shopping-cart fa-4x"></i>
+                    <h2>Your cart is empty</h2>
+                    <p>Looks like you haven't added any products to your cart yet.</p>
+                    <a href="index.html" class="btn">Continue Shopping</a>
+                </div>
+
+                <!-- Cart items (will be shown when items are added) -->
+                <div class="cart-content" id="cart-content">
+                    <div class="cart-header">
+                        <div class="cart-row">
+                            <div class="cart-col product-col">Product</div>
+                            <div class="cart-col price-col">Price</div>
+                            <div class="cart-col quantity-col">Quantity</div>
+                            <div class="cart-col subtotal-col">Subtotal</div>
+                            <div class="cart-col action-col">Action</div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-body" id="cart-items">
+                        <!-- Cart items will be dynamically added here -->
+                    </div>
+                    
+                    <div class="cart-footer">
+                        <div class="cart-actions">
+                            <button class="btn outline" id="clear-cart">Clear Cart</button>
+                            <a href="index.html" class="btn outline">Continue Shopping</a>
+                        </div>
+                        
+                        <div class="cart-summary">
+                            <div class="coupon">
+                                <input type="text" placeholder="Coupon Code">
+                                <button class="btn">Apply Coupon</button>
+                            </div>
+                            
+                            <div class="cart-totals">
+                                <h3>Cart Totals</h3>
+                                <div class="totals-row">
+                                    <span>Subtotal:</span>
+                                    <span id="cart-subtotal">$0.00</span>
+                                </div>
+                                <div class="totals-row">
+                                    <span>Shipping:</span>
+                                    <span id="cart-shipping">$0.00</span>
+                                </div>
+                                <div class="totals-row">
+                                    <span>Discount:</span>
+                                    <span id="cart-discount">$0.00</span>
+                                </div>
+                                <div class="totals-row total">
+                                    <span>Total:</span>
+                                    <span id="cart-total">$0.00</span>
+                                </div>
+                                <a href="checkout.html" class="btn checkout-btn">Proceed to Checkout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommended Products -->
+    <section class="recommended-products">
+        <div class="container">
+            <h2 class="section-title">You May Also Like</h2>
+            <div class="product-grid" id="recommended-products">
+                <!-- Recommended products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>About RCommerce</h3>
+                    <p>Your one-stop shop for all your needs. We provide high-quality products at affordable prices.</p>
+                </div>
+                <div class="footer-section links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Commerce St, City, Country</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    <p><i class="fas fa-envelope"></i> info@rcommerce.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 RCommerce. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Item Template (hidden) -->
+    <template id="cart-item-template">
+        <div class="cart-row cart-item" data-id="">
+            <div class="cart-col product-col">
+                <div class="product-info">
+                    <img src="" alt="Product Image" class="cart-product-image">
+                    <div>
+                        <h4 class="cart-product-name"></h4>
+                        <p class="cart-product-variant"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-col price-col">
+                <span class="cart-product-price"></span>
+            </div>
+            <div class="cart-col quantity-col">
+                <div class="quantity-selector">
+                    <button class="quantity-btn minus">-</button>
+                    <input type="number" class="cart-quantity" value="1" min="1" max="10">
+                    <button class="quantity-btn plus">+</button>
+                </div>
+            </div>
+            <div class="cart-col subtotal-col">
+                <span class="cart-product-subtotal"></span>
+            </div>
+            <div class="cart-col action-col">
+                <button class="remove-item"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+    </template>
+
+    <!-- Scripts -->
+    <script src="./js/products.js"></script>
+    <script src="./js/cart.js"></script>
+</body>
+</html>
